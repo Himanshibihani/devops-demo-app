@@ -13,7 +13,23 @@ permissions:
   contents: read
 
 jobs:
+
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML Structure
+        run: |
+          grep -qi '<html' index.html
+          grep -qi '<head' index.html
+          grep -qi '<body' index.html
+          grep -qi '</html>' index.html
+
   build:
+    needs: lint
     runs-on: ubuntu-latest
 
     steps:
