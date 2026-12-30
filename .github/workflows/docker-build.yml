@@ -28,8 +28,25 @@ jobs:
           grep -qi '<body' index.html
           grep -qi '</html>' index.html
 
-  build:
+  test:
     needs: lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Required Files
+        run: |
+          test -f index.html
+          test -f Dockerfile
+
+      - name: Check Website Content
+        run: |
+          grep -q "Welcome to My DevOps Application" index.html
+
+  build:
+    needs: test
     runs-on: ubuntu-latest
 
     steps:
